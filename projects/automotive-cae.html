@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automotive design and analysis · Aarav Gaudani</title>
+<meta name="description" content="Sensor bracket vibration study, door gap stack-up, hood head impact and car body parts, by Aarav Gaudani.">
+<meta name="theme-color" content="#eeecea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20fill='%23333231'/%3E%3Crect%20x='4'%20y='4'%20width='8'%20height='8'%20fill='%23eeecea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+<header class="bar-nav">
+  <a class='wordmark' href='/'>Aarav Gaudani</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" aria-label="Site">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a class="button" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf">Read the resume</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="p-top">
+  <h1 data-rise>Automotive design and analysis</h1>
+  <p class="p-lead" data-rise style="--i:1">15 body-in-white, sheet-metal, plastics and simulation projects, from a sensor bracket that clears its 100 Hz target to a pedestrian head-impact study.</p>
+  <div class="p-pic">
+    <figure class="frame k-geometry" id="bracket-render" style="--r:1.500">
+      <a class="pic shutter" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-render.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-render.webp" width="1200" height="800" alt="CAD view of a bent sheet-metal bracket with a base and an upright" fetchpriority="high" decoding="async"></a>
+      <span class="strip">Sensor bracket</span>
+      <figcaption>The bracket as designed: a base that bolts down and an upright that carries the sensor.</figcaption>
+    </figure>
+  </div>
+  <div class="p-data">
+    <ul class="numbers" data-rise style="--i:2">
+      <li><span>Bracket first mode, against a 100 Hz target</span><span class="val">89.8 → 100.9 Hz</span></li>
+      <li><span>Projected out-of-spec door gaps</span><span class="val">3.15% → 0.0063%</span></li>
+      <li><span>Head-injury score (HIC15), 5 hood points</span><span class="val">721–1,333</span></li>
+    </ul>
+    <dl class="p-facts" data-rise style="--i:3">
+      <dt>When</dt><dd>August to October 2026</dd>
+      <dt>Where</dt><dd>Stevens Institute of Technology</dd>
+      <dt>Tools</dt><dd>SolidWorks, AutoCAD, Gmsh, scikit-fem, OpenRadioss, Python</dd>
+      <dt>Strip colours</dt><dd class="legend"><span><i class="chip k-geometry"></i>Geometry</span><span><i class="chip k-analysis"></i>Analysis</span><span><i class="chip k-check"></i>Check</span><span><i class="chip k-built"></i>Built</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter" id="bracket">
+  <h2 data-reveal>Sensor bracket</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p><strong>Problem.</strong> A 1.2 mm sheet-steel bracket holds a driver-assistance sensor. Its first natural frequency had a 100 Hz target, and the first design came in at 89.8 Hz.</p>
+    <p><strong>What I tried.</strong> I meshed it in Gmsh and solved it with scikit-fem (an open-source finite element library). Then I changed one feature at a time on a copy of the model. Moving the bolts changed nothing. Smaller lightening holes reached 94.8 Hz.</p>
+    <p><strong>Decision.</strong> Return flanges cleared 100 Hz but broke three manufacturability rules. Large washers reached 100.9 Hz but would overlap, so I used one 28 × 35 mm clamp plate under both bolt heads instead.</p>
+    <p><strong>Result.</strong> First mode raised to 100.9 Hz. I made an AutoCAD drawing with ASME GD&amp;T (geometric dimensioning and tolerancing) and sent it to a fabricator for a quote.</p>
+    <p><strong>Model inputs.</strong> I modeled a 60 g sensor with a rigid clamp. The first mode cleared the 100 Hz target by 0.9 Hz. The bracket still needs a physical vibration test.</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-geometry" id="bracket-rear" style="--r:1.500">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-rear.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-rear.webp" width="1200" height="800" alt="The same bracket seen from behind" loading="lazy" decoding="async"></a>
+      <span class="strip">Bracket, rear view</span>
+      <figcaption>The same part from behind. The first mode rocks the upright about the bend between the two faces.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bracket-top" style="--r:1.250">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-top.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-top.webp" width="1000" height="800" alt="Top view of the bracket base with a round hole, a slot and a large lightening hole" loading="lazy" decoding="async"></a>
+      <span class="strip">Bracket, top view</span>
+      <figcaption>The base from above: one bolt hole, one slot and the lightening hole.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bracket-flat" style="--r:1.712">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-flat.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-flat.webp" width="904" height="528" alt="Flat pattern of the bracket with three labelled bend lines" loading="lazy" decoding="async"></a>
+      <span class="strip">Flat pattern</span>
+      <figcaption>The flat pattern before forming, with its three bend lines.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-mesh" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mesh.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mesh.webp" width="1100" height="900" alt="Finite element mesh of the bracket" loading="lazy" decoding="async"></a>
+      <span class="strip">Mesh, 185,925 elements</span>
+      <figcaption>The mesh used for the solve: 185,925 elements.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-mesh-hole" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mesh-hole.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mesh-hole.webp" width="1100" height="900" alt="Close-up of the mesh around an opening" loading="lazy" decoding="async"></a>
+      <span class="strip">Mesh, close-up</span>
+      <figcaption>Close-up of the mesh around an opening.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-mode1" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode1.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode1.webp" width="1100" height="900" alt="Vibration mode shape: the upright rocks about the bend, coloured by movement" loading="lazy" decoding="async"></a>
+      <span class="strip">First mode, 89.8 Hz</span>
+      <figcaption>First vibration mode of the first design, 89.8 Hz: the upright rocks about the bend. The target was 100 Hz.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-mode2" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode2.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode2.webp" width="1100" height="900" alt="Second vibration mode shape of the bracket" loading="lazy" decoding="async"></a>
+      <span class="strip">Second mode, 176.7 Hz</span>
+      <figcaption>Second mode, 176.7 Hz: the upright twists.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-mode3" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode3.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode3.webp" width="1100" height="900" alt="Third vibration mode shape of the bracket" loading="lazy" decoding="async"></a>
+      <span class="strip">Third mode, 356.1 Hz</span>
+      <figcaption>Third mode, 356.1 Hz: the base flexes about the bolt line.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-stress" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-stress.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-stress.webp" width="1100" height="900" alt="Stress plot of the bracket on a colour scale from 0 to 340 megapascals" loading="lazy" decoding="async"></a>
+      <span class="strip">Stress, load case 2</span>
+      <figcaption>Stress under load case 2 (colour scale 0 to 340 MPa). The peak is at the corner of the bend relief.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="bracket-deflection" style="--r:1.222">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-deflection.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-deflection.webp" width="1100" height="900" alt="Deflection plot of the bracket" loading="lazy" decoding="async"></a>
+      <span class="strip">Deflection, load case 2</span>
+      <figcaption>Under a simulated 20 g load in the +X direction, the sensor holes moved 0.496 mm, just 0.004 mm below the 0.500 mm design limit.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bracket-revb" style="--r:1.500">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-revb.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-revb.webp" width="900" height="600" alt="CAD view of the revised bracket with smaller lightening holes" loading="lazy" decoding="async"></a>
+      <span class="strip">Revision B</span>
+      <figcaption>Revision B, with smaller lightening holes in the base and the upright.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bracket-drawing" style="--r:1.413">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-drawing.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-drawing.webp" width="1600" height="1132" alt="Manufacturing drawing with three views, a flat pattern and tolerance callouts" loading="lazy" decoding="async"></a>
+      <span class="strip">Drawing with tolerances</span>
+      <figcaption>The manufacturing drawing: three views, the flat pattern, datums and geometric tolerances.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bracket-cut" style="--r:3.114">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bracket-cut.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-cut.webp" width="1470" height="472" alt="Two flat outlines of the bracket: one for cutting, one with the bend lines" loading="lazy" decoding="async"></a>
+      <span class="strip">Cut and bend files</span>
+      <figcaption>The cut file and the bend file that went into the quote package.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="door-gap">
+  <h2 data-reveal>Door-to-fender gap</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p><strong>Problem.</strong> Keep the gap between the door and fender between 3.0 and 5.0 mm for one modeled assembly.</p>
+    <p><strong>What I tried.</strong> A Python stack-up of the tolerance chain, computed three ways: worst case, root-sum-square and a 200,000-build Monte Carlo simulation. I compared three build strategies: bolt-and-go, hinge locating pins, and a set-to-build gauge.</p>
+    <p><strong>Decision.</strong> Clearance at three bolted joints accounted for 34% of the modeled variance. I compared assembly methods while keeping both panel tolerances fixed.</p>
+    <p><strong>Result.</strong> The model predicted that a set-to-build gauge would cut the share of gaps outside tolerance from 3.15% to 0.0063%.</p>
+    <p><strong>Model inputs.</strong> I set a 4.0 mm nominal gap and treated each tolerance as ±3 standard deviations of independent, normally distributed variation. The values define a design study and do not come from production measurements.</p>
+    <p>The nine bolt-and-go inputs were the A-pillar hinge face (±0.70 mm), fender mounting holes (±0.50 mm), two hinge leaves (±0.15 mm each), two hinge bolt clearances (±0.50 mm each), fender bolt clearance (±0.40 mm) and the two panel edges (±0.50 mm each).</p>
+    <p>The gauge sets the gap directly. Only the two panel edges and the gauge (±0.25 mm) remain in the tolerance chain. In 200,000 simulated builds, 8 gaps fell outside the limits (0.004%), so the analytic estimate is more useful for this rare event.</p>
+  </div>
+  <div class="chapter-wide" data-reveal style="--i:2">
+    <table class="comparison">
+      <caption>Predicted share of gaps outside the 3.0–5.0 mm design range by assembly method.</caption>
+      <thead><tr><th>Build strategy</th><th>Worst case</th><th>Root-sum-square</th><th>Outside ±1.0 mm, Monte Carlo</th><th>Outside ±1.0 mm, analytic</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Bolt-and-go</td><td>±3.90 mm</td><td>±1.39 mm</td><td>3.12%</td><td>3.15%</td><td class="verdict">FAIL</td></tr>
+        <tr><td>Hinge with locating pins</td><td>±2.50 mm</td><td>±1.13 mm</td><td>0.82%</td><td>0.81%</td><td class="verdict">RISK</td></tr>
+        <tr><td>Set-to-build gauge</td><td>±1.25 mm</td><td>±0.75 mm</td><td>0.004%</td><td>0.0063%</td><td class="verdict">PASS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="chapter" id="hood-impact-study">
+  <h2 data-reveal>Head impact on a hood</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>I simulated a head-form impact at 5 points on the hood in OpenRadioss (a crash simulation solver) and mapped head-injury scores (HIC15) from 721 to 1,333.</p>
+    <p><strong>Limits.</strong> This is a first-order study on a simplified hood. The ranking between points is the reliable output. The values are not a vehicle rating.</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-analysis" id="hood-impact" style="--r:2.344">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/hood-impact.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/hood-impact.webp" width="900" height="384" alt="Line chart of head acceleration against time for five impact points" loading="lazy" decoding="async"></a>
+      <span class="strip">Head acceleration, five points</span>
+      <figcaption>Head acceleration against time at the five impact points (CFC 1000 filter). The legend gives the injury score of each point.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="hood-top" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/hood-top.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/hood-top.webp" width="1300" height="850" alt="CAD view of a hood inner panel with six openings" loading="lazy" decoding="async"></a>
+      <span class="strip">Hood inner panel</span>
+      <figcaption>Hood inner panel: beads and hinge and latch reinforcements. The head-impact model reuses this geometry.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="hood-under" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/hood-under.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/hood-under.webp" width="1300" height="850" alt="The hood inner panel seen from below" loading="lazy" decoding="async"></a>
+      <span class="strip">Hood inner, underside</span>
+      <figcaption>The same panel from below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="body">
+  <h2 data-reveal>Body and trim parts</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>Sheet-metal and plastic parts modeled in CAD, each with the views and the checks that show how it would be made: draft checks for the tool direction, zebra stripes for surface quality, and mesh quality for the two shell meshes.</p>
+    <p>The door and floor meshes were built and quality-checked only. No impact run was done on them.</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-geometry" id="body-frame" style="--r:1.647">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/body-frame.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/body-frame.webp" width="1400" height="850" alt="Colour-coded CAD model of a car body structure" loading="lazy" decoding="async"></a>
+      <span class="strip">Car body structure</span>
+      <figcaption>A reference model of a car body structure, used to identify its parts.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="roof-top" style="--r:1.556">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/roof-top.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/roof-top.webp" width="1400" height="900" alt="CAD view of a roof panel with a sunroof opening" loading="lazy" decoding="async"></a>
+      <span class="strip">Roof panel</span>
+      <figcaption>Roof panel with the sunroof opening.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="roof-ring" style="--r:1.556">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/roof-ring.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/roof-ring.webp" width="1400" height="900" alt="CAD view of a rectangular reinforcement ring" loading="lazy" decoding="async"></a>
+      <span class="strip">Sunroof reinforcement ring</span>
+      <figcaption>The reinforcement ring that goes around the sunroof opening.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="roof-welds" style="--r:1.731">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/roof-welds.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/roof-welds.webp" width="1440" height="832" alt="Plan drawing of the roof opening with a row of weld points around it" loading="lazy" decoding="async"></a>
+      <span class="strip">Spot-weld map, roof</span>
+      <figcaption>Map of the spot welds around the sunroof opening.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="fender" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/fender.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/fender.webp" width="1300" height="850" alt="CAD view of a red car fender with a wheel arch" loading="lazy" decoding="async"></a>
+      <span class="strip">Fender</span>
+      <figcaption>Fender with its wheel-arch flange.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="fender-inside" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/fender-inside.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/fender-inside.webp" width="1300" height="850" alt="The fender seen from the inside" loading="lazy" decoding="async"></a>
+      <span class="strip">Fender, inside</span>
+      <figcaption>The same fender from the inside.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="fender-draft" style="--r:1.528">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/fender-draft.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/fender-draft.webp" width="1100" height="720" alt="Fender coloured by draft angle" loading="lazy" decoding="async"></a>
+      <span class="strip">Draft check, fender</span>
+      <figcaption>Draft check: the colours mark each face by its angle to the tool direction.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="mirror" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/mirror.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/mirror.webp" width="1300" height="850" alt="CAD view of a blue side mirror housing with its glass" loading="lazy" decoding="async"></a>
+      <span class="strip">Side mirror housing</span>
+      <figcaption>Side mirror housing.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="mirror-front" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/mirror-front.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/mirror-front.webp" width="1300" height="850" alt="The mirror housing seen from the front with its mount" loading="lazy" decoding="async"></a>
+      <span class="strip">Mirror housing, front</span>
+      <figcaption>The housing from the front, with its mount.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="mirror-section" style="--r:1.529">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/mirror-section.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/mirror-section.webp" width="1300" height="850" alt="Section cut through the mirror housing" loading="lazy" decoding="async"></a>
+      <span class="strip">Mirror, section</span>
+      <figcaption>A section through the housing.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="mirror-zebra" style="--r:1.467">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/mirror-zebra.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/mirror-zebra.webp" width="1100" height="750" alt="Mirror housing covered in black and white stripes" loading="lazy" decoding="async"></a>
+      <span class="strip">Zebra check, mirror</span>
+      <figcaption>Zebra-stripe check of the outer surface. Stripes that flow without breaks show a smooth surface.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="mirror-draft" style="--r:1.467">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/mirror-draft.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/mirror-draft.webp" width="1100" height="750" alt="Mirror housing coloured red and green by draft angle" loading="lazy" decoding="async"></a>
+      <span class="strip">Draft check, mirror</span>
+      <figcaption>Draft check for molding: the colours mark each face by its angle to the pull direction.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="vent" style="--r:1.500">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/vent.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/vent.webp" width="1200" height="800" alt="CAD view of an air vent with louvres" loading="lazy" decoding="async"></a>
+      <span class="strip">Air-vent assembly</span>
+      <figcaption>Air-vent assembly: louvres, ribs and snaps.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="vent-rear" style="--r:1.500">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/vent-rear.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/vent-rear.webp" width="1200" height="800" alt="The air vent seen from behind" loading="lazy" decoding="async"></a>
+      <span class="strip">Air vent, rear</span>
+      <figcaption>The vent from behind.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="vent-section" style="--r:1.467">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/vent-section.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/vent-section.webp" width="1100" height="750" alt="Section through the vent louvres" loading="lazy" decoding="async"></a>
+      <span class="strip">Vent, section</span>
+      <figcaption>A section through the louvres.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="vent-draft" style="--r:1.467">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/vent-draft.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/vent-draft.webp" width="1100" height="750" alt="Vent housing coloured by draft angle" loading="lazy" decoding="async"></a>
+      <span class="strip">Draft check, vent</span>
+      <figcaption>Draft check on the vent housing.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="trim" style="--r:1.556">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/trim.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/trim.webp" width="1400" height="900" alt="CAD view of a door trim panel" loading="lazy" decoding="async"></a>
+      <span class="strip">Door trim panel</span>
+      <figcaption>Door trim panel, designed for plastic molding.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="trim-back" style="--r:1.556">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/trim-back.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/trim-back.webp" width="1400" height="900" alt="Back side of the door trim panel" loading="lazy" decoding="async"></a>
+      <span class="strip">Door trim, back</span>
+      <figcaption>The back of the same panel.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="trim-draft" style="--r:1.556">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/trim-draft.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/trim-draft.webp" width="1400" height="900" alt="Door trim coloured green by draft angle" loading="lazy" decoding="async"></a>
+      <span class="strip">Draft check, door trim</span>
+      <figcaption>Draft check on the door trim.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="pillar" style="--r:1.000">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/pillar.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/pillar.webp" width="1000" height="1000" alt="CAD view of a tall, narrow pillar trim part" loading="lazy" decoding="async"></a>
+      <span class="strip">B-pillar trim</span>
+      <figcaption>Upper trim for the B-pillar, the post between the front and rear doors.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="pillar-back" style="--r:1.000">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/pillar-back.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/pillar-back.webp" width="1000" height="1000" alt="Back side of the pillar trim" loading="lazy" decoding="async"></a>
+      <span class="strip">B-pillar trim, back</span>
+      <figcaption>The back of the pillar trim.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="door" style="--r:1.556">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/door.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/door.webp" width="1400" height="900" alt="CAD view of a flat door assembly" loading="lazy" decoding="async"></a>
+      <span class="strip">Door assembly</span>
+      <figcaption>The door assembly used for the mesh study.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="door-mesh" style="--r:1.000">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/door-mesh.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/door-mesh.webp" width="980" height="980" alt="Shell mesh of a car door seen from inboard" loading="lazy" decoding="async"></a>
+      <span class="strip">Door mesh, 34,175 elements</span>
+      <figcaption>Shell mesh of the door, seen from inboard: 34,175 elements.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="door-quality" style="--r:4.545">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/door-quality.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/door-quality.webp" width="1600" height="352" alt="Four histograms of mesh quality measures" loading="lazy" decoding="async"></a>
+      <span class="strip">Mesh quality, door</span>
+      <figcaption>I screened six meshes using a minimum Jacobian of 0.60 and maximum warpage of 15°. The share of elements below 0.60 fell from 3.5% to 0.5% in the selected mesh.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="floor-mesh" style="--r:1.000">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/floor-mesh.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/floor-mesh.webp" width="980" height="980" alt="Shell mesh of a floor panel with cross-members" loading="lazy" decoding="async"></a>
+      <span class="strip">Floor mesh, 37,276 elements</span>
+      <figcaption>Shell mesh of the floor panel: 37,276 elements.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="bow-stand">
+  <h2 data-reveal>Bow stand</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>A design challenge: a 3D-printable tripod stand that mounts to the riser of a compound bow, holds it upright and comes off without tools. It is a hub with a snap pin and three plug-in legs.</p>
+    <p><strong>Limits.</strong> Nothing has been printed or tested yet. Printing the three fit coupons is part of the test plan.</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-geometry" id="bow" style="--r:1.400">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow.webp" width="1400" height="1000" alt="CAD view of an orange tripod stand holding the lower part of a grey bow" loading="lazy" decoding="async"></a>
+      <span class="strip">Bow stand</span>
+      <figcaption>The stand (orange) on the CAD model of the bow (grey).</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bow-rear" style="--r:1.400">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow-rear.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-rear.webp" width="1400" height="1000" alt="The bow stand from behind" loading="lazy" decoding="async"></a>
+      <span class="strip">Bow stand, rear</span>
+      <figcaption>The stand from behind.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bow-top" style="--r:1.200">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow-top.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-top.webp" width="1200" height="1000" alt="Top view of the bow stand" loading="lazy" decoding="async"></a>
+      <span class="strip">Bow stand, top</span>
+      <figcaption>Top view.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bow-end" style="--r:1.500">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow-end.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-end.webp" width="1200" height="800" alt="End view of the bow stand" loading="lazy" decoding="async"></a>
+      <span class="strip">Bow stand, end</span>
+      <figcaption>End view.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bow-exploded" style="--r:1.400">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow-exploded.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-exploded.webp" width="1400" height="1000" alt="Exploded view of the stand parts" loading="lazy" decoding="async"></a>
+      <span class="strip">Bow stand, exploded</span>
+      <figcaption>Exploded view: the hub with its snap pin, three plug-in legs, liners and foot pads.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bow-pin" style="--r:1.286">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow-pin.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-pin.webp" width="900" height="700" alt="Close-up of the hub with the pin pushed in" loading="lazy" decoding="async"></a>
+      <span class="strip">Snap pin</span>
+      <figcaption>Close-up of the hub with the snap pin pushed in.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="bow-coupons" style="--r:1.500">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/bow-coupons.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-coupons.webp" width="900" height="600" alt="CAD view of three small pins on blocks" loading="lazy" decoding="async"></a>
+      <span class="strip">Fit coupons</span>
+      <figcaption>Fit coupons: the same snap pin at three diameters, to find the hole size before printing the full stand. Not printed yet.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a class='link' href='/#projects'>Back: all projects</a>
+  <a class='link' href='/projects/ahmed-body-cfd.html'>Next: Ahmed body airflow study</a>
+</nav>
+
+</main>
+
+<footer class="tiles">
+  <div class="tile tile-say" data-reveal="grow">
+    <p>I design parts, simulate them, then build and test them.</p>
+    <p class="small">© 2026 Aarav Gaudani</p>
+  </div>
+  <nav class="tile tile-nav" aria-label="Site" data-reveal="grow" style="--i:1">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a href='/#method'>Method</a>
+    <a href='/#about'>About</a>
+    
+  </nav>
+  <div class="tile tile-place" data-reveal="grow" style="--i:2">
+    <p>Hoboken, New Jersey</p>
+    <p class="small">Stevens Institute of Technology</p>
+  </div>
+  <div class="tile tile-in" data-reveal="grow" style="--i:3">
+    <a href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">Message me on LinkedIn</a>
+  </div>
+  <div class="tile tile-name" data-reveal="grow">
+    <svg viewbox="0 0 1000 150" role="img" aria-label="Aarav Gaudani"><text x="0" y="122" textlength="1000" lengthadjust="spacingAndGlyphs">Aarav Gaudani</text></svg>
+  </div>
+  <a class="tile tile-go" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf" data-reveal="grow" style="--i:1">
+    <span>Read the resume</span>
+    <svg viewbox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 46 46 10M18 10h28v28"></path></svg>
+  </a>
+</footer>
+
+<script src="../site.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

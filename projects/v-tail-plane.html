@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin-tractor V-tail plane · Aarav Gaudani</title>
+<meta name="description" content="A 3D-printed fixed-wing plane with two motors and a V-tail. Designer and operator: Aarav Gaudani.">
+<meta name="theme-color" content="#eeecea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20fill='%23333231'/%3E%3Crect%20x='4'%20y='4'%20width='8'%20height='8'%20fill='%23eeecea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+<header class="bar-nav">
+  <a class='wordmark' href='/'>Aarav Gaudani</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" aria-label="Site">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a class="button" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf">Read the resume</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="p-top">
+  <h1 data-rise>Twin-tractor V-tail plane</h1>
+  <p class="p-lead" data-rise style="--i:1">My own 3D-printed fixed-wing design. I measured the real geometry from the part files and rebuilt the spec from it.</p>
+  <div class="p-pic">
+    <figure class="frame k-geometry" id="plane-kit" style="--r:1.663">
+      <a class="pic shutter" href="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit.webp" width="1600" height="962" alt="Top view of 74 plane parts laid flat: shell panels, frames, ribs and small parts" fetchpriority="high" decoding="async"></a>
+      <span class="strip">All 74 printable parts</span>
+      <figcaption>All 74 printable part files, laid flat and seen from above. This is a render made from the part files, not a photo.</figcaption>
+    </figure>
+  </div>
+  <div class="p-data">
+    <ul class="numbers" data-rise style="--i:2">
+      <li><span>Wingspan</span><span class="val">1337.9 mm</span></li>
+      <li><span>Wing area</span><span class="val">26.11 dm²</span></li>
+      <li><span>Aspect ratio</span><span class="val">6.86</span></li>
+      <li><span>V-tail angle</span><span class="val">35.0°</span></li>
+    </ul>
+    <dl class="p-facts" data-rise style="--i:3">
+      <dt>When</dt><dd>November 2026</dd>
+      <dt>Version</dt><dd>Original design, Rev 2</dd>
+      <dt>Credit</dt><dd>Designer and operator: Aarav Gaudani</dd>
+      <dt>Tools</dt><dd>3D printing, CAD (STEP/STL), Python geometry measurement, ArduPilot</dd>
+      <dt>Strip colours</dt><dd class="legend"><span><i class="chip k-geometry"></i>Geometry</span><span><i class="chip k-analysis"></i>Analysis</span><span><i class="chip k-check"></i>Check</span><span><i class="chip k-built"></i>Built</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter" id="problem">
+  <h2 data-reveal>The problem</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>A 3D-printed fixed-wing plane with a faceted look, two front (tractor) motors and a V-tail.</p>
+    <p>The written spec and the actual part files didn’t agree, and wing loading, balance and tail size all depend on getting the geometry right.</p>
+  </div>
+</section>
+
+<section class="chapter" id="method">
+  <h2 data-reveal>What I did</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <ul>
+      <li>Measured the planform directly from the part files with Python scripts: span, wing area, mean aerodynamic chord and tail area.</li>
+      <li>Decided that the CAD geometry is the authority over the written spec, and rebuilt the spec (Rev 2) from the measurements.</li>
+      <li>Checked eight design changes against the files, including a snap-fit wing mount, 2 mm alignment pins between fuselage sections, a fully printed hatch lock and a gimbal nose.</li>
+    </ul>
+  </div>
+  <div class="chapter-wide" data-reveal style="--i:2">
+    <table>
+      <caption>The written spec (Rev 1) against the measured geometry (Rev 2).</caption>
+      <thead><tr><th>Parameter</th><th>Rev 1, written</th><th>Rev 2, measured</th></tr></thead>
+      <tbody>
+        <tr><td>Wing area</td><td>26.5 dm²</td><td>26.11 dm²</td></tr>
+        <tr><td>Aspect ratio</td><td>5.6</td><td>6.86</td></tr>
+        <tr><td>Mean aerodynamic chord</td><td>211 mm</td><td>201.7 mm</td></tr>
+        <tr><td>Length</td><td>990 mm</td><td>920 mm</td></tr>
+        <tr><td>Centre of gravity</td><td>60 mm behind root leading edge</td><td>same point = 24.0% of mean chord</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-geometry" id="plane-kit-panels" style="--r:2.326">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-panels.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-panels.webp" width="1600" height="688" alt="Detail of the render: large shell panels" loading="lazy" decoding="async"></a>
+      <span class="strip">Shell panels</span>
+      <figcaption>Detail: the larger shell panels.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="plane-kit-frames" style="--r:2.438">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-frames.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-frames.webp" width="1560" height="640" alt="Detail of the render: ring frames and curved shells" loading="lazy" decoding="async"></a>
+      <span class="strip">Frames and shells</span>
+      <figcaption>Detail: frames and curved shells.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="plane-kit-small" style="--r:2.878">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-small.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-small.webp" width="1600" height="556" alt="Detail of the render: ribs, a slotted hatch and small parts" loading="lazy" decoding="async"></a>
+      <span class="strip">Ribs and small parts</span>
+      <figcaption>Detail: ribs, a slotted hatch and the small parts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="result">
+  <h2 data-reveal>Result</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>A spec that matches the parts. The measurements also caught a left V-tail part that was a copy of the right one, which has to be fixed before printing.</p>
+    <p>74 printable parts and 21 CAD files are documented with build instructions.</p>
+  </div>
+</section>
+
+<section class="limits" data-reveal>
+  <h2>Status</h2>
+  <div>
+    <p>Not yet flown. Weight (1.5–3 kg) and cruise speed (60–70 km/h) are design targets, not measurements.</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a class='link' href='/projects/laser-turret.html'>Back: Vision-guided laser turret</a>
+  <a class='link' href='/#projects'>Next: all projects</a>
+</nav>
+
+</main>
+
+<footer class="tiles">
+  <div class="tile tile-say" data-reveal="grow">
+    <p>I design parts, simulate them, then build and test them.</p>
+    <p class="small">© 2026 Aarav Gaudani</p>
+  </div>
+  <nav class="tile tile-nav" aria-label="Site" data-reveal="grow" style="--i:1">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a href='/#method'>Method</a>
+    <a href='/#about'>About</a>
+    
+  </nav>
+  <div class="tile tile-place" data-reveal="grow" style="--i:2">
+    <p>Hoboken, New Jersey</p>
+    <p class="small">Stevens Institute of Technology</p>
+  </div>
+  <div class="tile tile-in" data-reveal="grow" style="--i:3">
+    <a href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">Message me on LinkedIn</a>
+  </div>
+  <div class="tile tile-name" data-reveal="grow">
+    <svg viewbox="0 0 1000 150" role="img" aria-label="Aarav Gaudani"><text x="0" y="122" textlength="1000" lengthadjust="spacingAndGlyphs">Aarav Gaudani</text></svg>
+  </div>
+  <a class="tile tile-go" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf" data-reveal="grow" style="--i:1">
+    <span>Read the resume</span>
+    <svg viewbox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 46 46 10M18 10h28v28"></path></svg>
+  </a>
+</footer>
+
+<script src="../site.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

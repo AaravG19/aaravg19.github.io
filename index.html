@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarav Gaudani, mechanical engineering portfolio</title>
+<meta name="description" content="Aarav Gaudani, mechanical engineering student at Stevens Institute of Technology. I design parts, simulate them, then build and test them.">
+<meta name="theme-color" content="#eeecea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20fill='%23333231'/%3E%3Crect%20x='4'%20y='4'%20width='8'%20height='8'%20fill='%23eeecea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body id="top">
+<main>
+
+<header class="hero">
+  <div class="home-nav">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">LinkedIn</a>
+    </nav>
+    <a class="resume-link" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf">Résumé</a>
+  </div>
+  <div class="intro">
+    <div>
+      <h1 data-rise>Aarav Gaudani</h1>
+      <p class="intro-copy" data-rise style="--i:1">Mechanical engineering at Stevens. I design parts, simulate them, then build and test them.</p>
+    </div>
+    <nav class="project-index" aria-label="Jump to a project">
+      <a href="#run-auto">Automotive design and analysis</a>
+      <a href="#run-ahmed">Ahmed body airflow study</a>
+      <a href="#run-duck">Open Duck Mini v2</a>
+      <a href="#run-turret">Vision-guided laser turret</a>
+      <a href="#run-plane">Twin-tractor V-tail plane</a>
+    </nav>
+  </div>
+</header>
+
+<section class="work" id="projects">
+  <div class="work-head">
+    <div>
+      <h2 data-reveal>Projects</h2>
+      <p class="count small muted" role="status" data-ui aria-live="polite" data-reveal style="--i:1">25 pictures</p>
+    </div>
+    <div class="filters" role="group" aria-label="Show one kind of proof" data-reveal style="--i:1">
+      <button class="filter" type="button" data-kind="all" aria-pressed="true">All pictures</button>
+      <button class="filter" type="button" data-kind="geometry" aria-pressed="false"><span class="chip k-geometry"></span>Geometry</button>
+      <button class="filter" type="button" data-kind="analysis" aria-pressed="false"><span class="chip k-analysis"></span>Analysis</button>
+      <button class="filter" type="button" data-kind="check" aria-pressed="false"><span class="chip k-check"></span>Checks</button>
+      <button class="filter" type="button" data-kind="built" aria-pressed="false"><span class="chip k-built"></span>Built</button>
+    </div>
+  </div>
+
+  <div class="runs" data-show="all">
+
+    <article class="run" id="run-auto">
+      <h3><span id="run-bracket"></span><span id="run-body"></span>Automotive design and analysis</h3>
+      <div class="lead">
+        <a class='frame k-geometry' href='/projects/automotive-cae.html#body-frame'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/body-frame.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/body-frame.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/body-frame.webp 1400w" sizes="(min-width: 1200px) 650px, (min-width: 700px) 52vw, 92vw" width="1400" height="850" alt="Colour-coded CAD model of a car body structure" loading="lazy" decoding="async"></span>
+          <span class="strip">Car body structure</span>
+        </a>
+      </div>
+      <div class="run-text">
+        <div class="run-words">
+          <p>15 body-in-white, sheet-metal, plastics and simulation projects, from a sensor bracket that clears its 100 Hz target to a pedestrian head-impact study.</p>
+          <p class="small">I modeled a 4.0 ± 1.0 mm door gap with ±0.50 mm on each panel edge and ±0.25 mm on the assembly gauge. These are design inputs for one simulated assembly.</p>
+        </div>
+        <div class="run-data">
+          <ul class="numbers">
+            <li><span>Bracket first mode, against a 100 Hz target</span><span class="val">89.8 → 100.9 Hz</span></li>
+            <li><span>Projected out-of-spec door gaps</span><span class="val">3.15% → 0.0063%</span></li>
+            <li><span>Head-injury score (HIC15), 5 hood points</span><span class="val">721–1,333</span></li>
+          </ul>
+          <p class="small muted">SolidWorks, AutoCAD, Gmsh, scikit-fem, OpenRadioss, Python. Stevens Institute of Technology, 2026.</p>
+          <div class="run-links"><a class='link' href='/projects/automotive-cae.html'>Read the full write-up</a></div>
+        </div>
+      </div>
+      <div class="sheet">
+        <a class='frame k-geometry' href='/projects/automotive-cae.html#bracket-render'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-render.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/bracket-render.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/bracket-render.webp 1200w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1200" height="800" alt="CAD view of a bent sheet-metal bracket with a base and an upright" loading="lazy" decoding="async"></span>
+          <span class="strip">Sensor bracket</span>
+        </a>
+        <a class='frame k-analysis' href='/projects/automotive-cae.html#bracket-mode1'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode1.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/bracket-mode1.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/bracket-mode1.webp 1100w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1100" height="900" alt="Vibration mode shape: the upright rocks about the bend, coloured by movement" loading="lazy" decoding="async"></span>
+          <span class="strip">First mode, 89.8 Hz</span>
+        </a>
+        <a class='frame k-check' href='/projects/automotive-cae.html#mirror-zebra'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/mirror-zebra.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/mirror-zebra.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/mirror-zebra.webp 1100w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1100" height="750" alt="Mirror housing covered in black and white stripes" loading="lazy" decoding="async"></span>
+          <span class="strip">Zebra check, mirror</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="run" id="run-ahmed">
+      <h3>Ahmed body airflow study</h3>
+      <div class="lead">
+        <a class='frame k-analysis' href='/projects/ahmed-body-cfd.html#ahmed-wake35'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-wake35.webp" width="1600" height="644" alt="Streamlines around the 35 degree body coloured by speed" loading="lazy" decoding="async"></span>
+          <span class="strip">Wake, 35° slant</span>
+        </a>
+      </div>
+      <div class="run-text">
+        <div class="run-words">
+          <p>Drag of a standard simplified car shape at 40 m/s, simulated and compared with published wind-tunnel data.</p>
+          <p class="small">One mesh per angle, so the effect of mesh size is not known and mesh independence is not shown.</p>
+        </div>
+        <div class="run-data">
+          <ul class="numbers">
+            <li><span>Drag coefficient, 25° slant</span><span class="val">0.3009</span></li>
+            <li><span>Drag coefficient, 35° slant</span><span class="val">0.29099 ± 0.00150</span></li>
+            <li><span>Flow speed</span><span class="val">40 m/s</span></li>
+          </ul>
+          <p class="small muted">OpenFOAM, k-omega SST turbulence model, computational fluid dynamics (computer airflow simulation). Stevens Institute of Technology, 2026.</p>
+          <div class="run-links"><a class='link' href='/projects/ahmed-body-cfd.html'>Read the full write-up</a></div>
+        </div>
+      </div>
+      <div class="sheet">
+        <a class='frame k-analysis' href='/projects/ahmed-body-cfd.html#ahmed-mesh25'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-mesh25.webp" width="1600" height="644" alt="Side view of the mesh around the Ahmed body with a 25 degree slant" loading="lazy" decoding="async"></span>
+          <span class="strip">Mesh near the body, 25°</span>
+        </a>
+        <a class='frame k-analysis' href='/projects/ahmed-body-cfd.html#ahmed-wake25'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-wake25.webp" width="1600" height="644" alt="Streamlines around the body coloured by speed, with a recirculating wake behind it" loading="lazy" decoding="async"></span>
+          <span class="strip">Wake, 25° slant</span>
+        </a>
+        <a class='frame k-check' href='/projects/ahmed-body-cfd.html#ahmed-drag'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/ahmed-drag.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag.webp 1600w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1600" height="644" alt="Chart of drag coefficient at 25 and 35 degrees: this study next to two published data sets" loading="lazy" decoding="async"></span>
+          <span class="strip">Drag against wind-tunnel data</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="run" id="run-duck">
+      <h3>Open Duck Mini v2</h3>
+      <div class="lead">
+        <a class='frame k-analysis' href='/projects/open-duck-mini.html#duck-explained'>
+          <span class="pic"><video muted loop playsinline preload="none" data-loop poster="https://willowy-pixie-90f0cc.netlify.app/media/duck-explained.webp" width="960" height="540" aria-hidden="true"><source src="https://willowy-pixie-90f0cc.netlify.app/media/duck-explained.mp4" type="video/mp4"></source></video></span>
+          <span class="strip">Walk, fall, get-up</span>
+        </a>
+      </div>
+      <div class="run-text">
+        <div class="run-words">
+          <p>A 42 cm, 14-servo walking robot. Sourcing, printing and a GPU reinforcement-learning pipeline that runs 1,024 simulations in parallel.</p>
+          <p class="small">The robot design, URDF and base walking policy are apirrone’s open-source work. The simulation scripts, loads and build are mine. The physical robot is still being built.</p>
+        </div>
+        <div class="run-data">
+          <ul class="numbers">
+            <li><span>Two-legged robot, 14 servos</span><span class="val">42 cm</span></li>
+            <li><span>Parallel simulations on an 8 GB GPU</span><span class="val">1,024</span></li>
+            <li><span>Walked after a simulated push, fall and get-up</span><span class="val">2.81 m</span></li>
+          </ul>
+          <p class="small muted">MuJoCo, JAX / MJX, reinforcement learning, Raspberry Pi Zero 2 W, Feetech servos, PLA/TPU printing. 2026, in progress.</p>
+          <div class="run-links"><a class='link' href='/projects/open-duck-mini.html'>Read the full write-up</a><a class="link" href="https://willowy-pixie-90f0cc.netlify.app/media/walk-compare.mp4">Watch the walking comparison</a></div>
+        </div>
+      </div>
+      <div class="sheet">
+        <a class='frame k-geometry' href='/projects/open-duck-mini.html#duck-bracket'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-bracket.webp" width="1600" height="1518" alt="Part sheet for the right roll-to-pitch leg bracket with a dimension list" loading="lazy" decoding="async"></span>
+          <span class="strip">Leg bracket, revision D9</span>
+        </a>
+        <a class='frame k-analysis' href='/projects/open-duck-mini.html#duck-walk'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-walk.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/duck-walk.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/duck-walk.webp 1080w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1080" height="1080" alt="The robot walking on a checkered floor in a physics simulator" loading="lazy" decoding="async"></span>
+          <span class="strip">Walking in simulation</span>
+        </a>
+        <a class='frame k-analysis' href='/projects/open-duck-mini.html#duck-getup'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-getup.webp" width="1280" height="1080" alt="Grid of simulation frames showing the robot getting up from the floor" loading="lazy" decoding="async"></span>
+          <span class="strip">Get-up, frame by frame</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="run" id="run-turret">
+      <h3>Vision-guided laser turret</h3>
+      <div class="lead">
+        <a class='frame k-built' href='/projects/laser-turret.html#turret-head'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/turret-head.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/turret-head.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/turret-head.webp 1200w" sizes="(min-width: 1200px) 650px, (min-width: 700px) 52vw, 92vw" width="1200" height="1600" alt="Completed prototype" loading="lazy" decoding="async"></span>
+          <span class="strip">Completed prototype</span>
+        </a>
+      </div>
+      <div class="run-text">
+        <div class="run-words">
+          <p>My original electromechanical design, from computer-aided design to a completed bench prototype.</p>
+        </div>
+        <div class="run-data">
+          
+          <p class="small muted">Designer and operator: Aarav Gaudani.</p>
+          <div class="run-links"><a class='link' href='/projects/laser-turret.html'>Read the full write-up</a></div>
+        </div>
+      </div>
+      <div class="sheet">
+        <a class='frame k-built' href='/projects/laser-turret.html#turret-side'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/turret-side.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/turret-side.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/turret-side.webp 1200w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1200" height="1600" alt="Side view" loading="lazy" decoding="async"></span>
+          <span class="strip">Side view</span>
+        </a>
+        <a class='frame k-built' href='/projects/laser-turret.html#turret-rear'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/turret-rear.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/turret-rear.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/turret-rear.webp 1200w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1200" height="1600" alt="Rear view" loading="lazy" decoding="async"></span>
+          <span class="strip">Rear view</span>
+        </a>
+        <a class='frame k-built' href='/projects/laser-turret.html#turret-bench'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/turret-bench.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/turret-bench.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/turret-bench.webp 1200w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1200" height="1600" alt="Prototype on the workbench" loading="lazy" decoding="async"></span>
+          <span class="strip">Prototype on the workbench</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="run" id="run-plane">
+      <h3>Twin-tractor V-tail plane</h3>
+      <div class="lead">
+        <a class='frame k-geometry' href='/projects/v-tail-plane.html#plane-kit'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/plane-kit.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/plane-kit.webp 1600w" sizes="(min-width: 1200px) 650px, (min-width: 700px) 52vw, 92vw" width="1600" height="962" alt="Top view of 74 plane parts laid flat: shell panels, frames, ribs and small parts" loading="lazy" decoding="async"></span>
+          <span class="strip">All 74 printable parts</span>
+        </a>
+      </div>
+      <div class="run-text">
+        <div class="run-words">
+          <p>My own 3D-printed fixed-wing design. I measured the real geometry from the part files and rebuilt the spec from it.</p>
+          <p class="small">Not yet flown.</p>
+        </div>
+        <div class="run-data">
+          <ul class="numbers">
+            <li><span>Wingspan</span><span class="val">1337.9 mm</span></li>
+            <li><span>Wing area</span><span class="val">26.11 dm²</span></li>
+            <li><span>Aspect ratio</span><span class="val">6.86</span></li>
+            <li><span>V-tail angle</span><span class="val">35.0°</span></li>
+          </ul>
+          <p class="small muted">3D printing, CAD (STEP/STL), Python geometry measurement, ArduPilot. 2026.</p>
+          <div class="run-links"><a class='link' href='/projects/v-tail-plane.html'>Read the full write-up</a></div>
+        </div>
+      </div>
+      <div class="sheet">
+        <a class='frame k-geometry' href='/projects/v-tail-plane.html#plane-kit-panels'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-panels.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/plane-kit-panels.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-panels.webp 1600w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1600" height="688" alt="Detail of the render: large shell panels" loading="lazy" decoding="async"></span>
+          <span class="strip">Shell panels</span>
+        </a>
+        <a class='frame k-geometry' href='/projects/v-tail-plane.html#plane-kit-frames'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-frames.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/plane-kit-frames.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-frames.webp 1560w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1560" height="640" alt="Detail of the render: ring frames and curved shells" loading="lazy" decoding="async"></span>
+          <span class="strip">Frames and shells</span>
+        </a>
+        <a class='frame k-geometry' href='/projects/v-tail-plane.html#plane-kit-small'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-small.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/plane-kit-small.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/plane-kit-small.webp 1600w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1600" height="556" alt="Detail of the render: ribs, a slotted hatch and small parts" loading="lazy" decoding="async"></span>
+          <span class="strip">Ribs and small parts</span>
+        </a>
+      </div>
+    </article>
+
+    <article class="run plain" id="more-work">
+      <h3 data-reveal>More work</h3>
+      <div class="run-text" data-reveal>
+        <div class="run-words">
+          <p>A bow stand design challenge. An autonomous boat: SolidWorks hull with a keel (about 20% less drift in choppy water), C++ sensor and motor control. A SiC vs IGBT inverter loss study: datasheet losses for an 800 V, 20 kW traction inverter, 195.1 W vs 572.4 W.</p>
+        </div>
+      </div>
+      <div class="sheet" data-reveal style="--i:1">
+        <a class='frame k-geometry' href='/projects/automotive-cae.html#bow'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/bow.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/bow.webp 1400w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1400" height="1000" alt="CAD view of an orange tripod stand holding the lower part of a grey bow" loading="lazy" decoding="async"></span>
+          <span class="strip">Bow stand</span>
+        </a>
+        <a class='frame k-geometry' href='/projects/automotive-cae.html#bow-exploded'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-exploded.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/bow-exploded.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/bow-exploded.webp 1400w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1400" height="1000" alt="Exploded view of the stand parts" loading="lazy" decoding="async"></span>
+          <span class="strip">Bow stand, exploded</span>
+        </a>
+        <a class='frame k-geometry' href='/projects/automotive-cae.html#bow-pin'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-pin.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/bow-pin.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/bow-pin.webp 900w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="900" height="700" alt="Close-up of the hub with the pin pushed in" loading="lazy" decoding="async"></span>
+          <span class="strip">Snap pin</span>
+        </a>
+        <a class='frame k-geometry' href='/projects/automotive-cae.html#bow-coupons'>
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/bow-coupons.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/bow-coupons.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/bow-coupons.webp 900w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="900" height="600" alt="CAD view of three small pins on blocks" loading="lazy" decoding="async"></span>
+          <span class="strip">Fit coupons</span>
+        </a>
+        <a class="frame k-geometry" href="https://willowy-pixie-90f0cc.netlify.app/img/boat-sketch.webp">
+          <span class="pic"><img src="https://willowy-pixie-90f0cc.netlify.app/img/boat-sketch.webp" srcset="https://willowy-pixie-90f0cc.netlify.app/img/t/boat-sketch.webp 560w, https://willowy-pixie-90f0cc.netlify.app/img/boat-sketch.webp 1200w" sizes="(min-width: 1200px) 365px, (min-width: 700px) 30vw, 40vw" width="1200" height="1600" alt="Pencil sketch of a boat hull in a notebook" loading="lazy" decoding="async"></span>
+          <span class="strip">Hull sketch</span>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <h2 data-reveal>Internships</h2>
+  <div class="ledger">
+
+    <div class="group" data-reveal>
+      <p class="group-name">ABM Systems, building automation intern. Floral Park, New York. May to August 2026.</p>
+      <ul class="rows">
+        <li><span class="dot"></span><span>Programmed BACnet controls in Alerton and Tridium Niagara for air-handling and variable-air-volume systems in NYC buildings</span><span class="val">25+ systems</span></li>
+        <li><span class="dot"></span><span>Reviewed AutoCAD control drawings against mechanical schedules and specs, catching input/output discrepancies before installation</span><span class="val">10+ caught</span></li>
+        <li><span class="dot"></span><span>Commissioned controllers on site, verifying sensors, PID control loops and BACnet communication</span></li>
+      </ul>
+    </div>
+
+    <div class="group" data-reveal>
+      <p class="group-name">Rave Gears, manufacturing quality engineer intern. Seguin, Texas. May to August 2025.</p>
+      <ul class="rows">
+        <li><span class="dot"></span><span>Ran a Gage R&amp;R study on 4 gear characteristics and fixed a workholding root cause, cutting measurement variation</span><span class="val">31% → 13%</span></li>
+        <li><span class="dot"></span><span>Performed inspections with CMMs, Klingelnberg gear analyzers and optical metrology</span><span class="val">150+</span></li>
+        <li><span class="dot"></span><span>Prevented rework and scrap through those inspections</span><span class="val">$25K+</span></li>
+        <li><span class="dot"></span><span>Built a Python pipeline joining inspection records to ERP data for 120+ aerospace gears, linking furnace rack position to helix deviation</span><span class="val">4,200+ records</span></li>
+        <li><span class="dot"></span><span>Validated a grind-correction tool that turned measured deviations into machine offsets, cutting iterations to acceptance</span><span class="val">2.8 → 1.4</span></li>
+      </ul>
+    </div>
+
+    
+  </div>
+</section>
+
+<section class="steps" id="method">
+  <div class="stage s1" data-reveal>
+    <h2>First, the requirement.</h2>
+    <p>Every project runs the same four steps. Here they are on one sensor bracket: 1.2 mm steel, first vibration mode at least 100 Hz.</p>
+  </div>
+  <div class="stage s2" data-reveal style="--i:1">
+    <h3>Then the model.</h3>
+    <p>A mesh of 185,925 elements says 89.8 Hz. Strong enough, not stiff enough.</p>
+  </div>
+  <div class="stage s3" data-reveal style="--i:2">
+    <h3>Next, the trade-offs.</h3>
+    <p>Flanges break three manufacturability rules. Washers overlap. One clamp plate can be built.</p>
+  </div>
+  <div class="stage s4" data-reveal style="--i:3">
+    <h3>Last, build and test.</h3>
+    <p>The model now says 100.9 Hz: pass, by 0.9%. The drawing is out for a quote. No part has been made yet. <a class='link' href='/projects/automotive-cae.html#bracket'>See the whole study</a></p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-facts">
+    <h2 data-reveal>About</h2>
+    <dl data-reveal style="--i:1">
+      <dt>Studying</dt><dd>B.S. Mechanical Engineering, Stevens Institute of Technology, May 2028</dd>
+      <dt>Standing</dt><dd>GPA 3.71, Dean’s List</dd>
+      <dt>Clubs</dt><dd>ASME, Stevens BAJA, SAE Aero</dd>
+      <dt>Based in</dt><dd>Hoboken, New Jersey</dd>
+    </dl>
+  </div>
+  <p class="about-lead" data-reveal style="--i:2">I am a mechanical engineering student working toward automotive design engineering. I work in CAD, finite element analysis (computer stress and vibration checks) and computational fluid dynamics (computer airflow simulation), and I build robots. Each study distinguishes design inputs and simulation results from physical tests.</p>
+
+  <p class="record-word" data-reveal>Tools and methods</p>
+  <div class="record" data-reveal style="--i:1">
+    <div>
+      <h3>CAD and simulation</h3>
+      <ul>
+        <li><span>SolidWorks</span></li>
+        <li><span>NX</span></li>
+        <li><span>Creo</span></li>
+        <li><span>Onshape</span></li>
+        <li><span>AutoCAD</span></li>
+        <li><span>ANSYS</span></li>
+        <li><span>OpenFOAM</span></li>
+        <li><span>Finite element analysis</span></li>
+        <li><span>Tolerance stack-ups</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Programming</h3>
+      <ul>
+        <li><span>Python</span></li>
+        <li><span>C++</span></li>
+        <li><span>MATLAB</span></li>
+        <li><span>LabVIEW</span></li>
+        <li><span>Arduino</span></li>
+        <li><span>MuJoCo</span></li>
+        <li><span>JAX</span></li>
+        <li><span>Linux</span></li>
+        <li><span>Excel</span></li>
+        <li><span>Tridium Niagara</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Quality</h3>
+      <ul>
+        <li><span>GD&amp;T (geometric dimensioning and tolerancing)</span></li>
+        <li><span>Gage R&amp;R (measurement repeatability study)</span></li>
+        <li><span>CMM (coordinate measuring machine)</span></li>
+        <li><span>Klingelnberg gear inspection</span></li>
+        <li><span>FMEA (failure mode and effects analysis)</span></li>
+        <li><span>SPC (statistical process control)</span></li>
+        <li><span>Root cause analysis</span></li>
+        <li><span>Design for manufacturability</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Making and certificates</h3>
+      <ul>
+        <li><span>CNC machining (5- and 9-axis)</span></li>
+        <li><span>3D printing (PLA/TPU)</span></li>
+        <li><span>Soldering</span></li>
+        <li><span>CAD drawing review</span></li>
+        <li><span>Six Sigma White Belt</span><span>Nov 2026</span></li>
+        <li><span>MATLAB Onramp</span><span>Nov 2026</span></li>
+        <li><span>Simulink Onramp</span><span>Nov 2026</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="statement" data-reveal>I am looking for a 2027 internship in design engineering, simulation or manufacturing, especially automotive.</p>
+  <div class="contact-links" data-reveal style="--i:2">
+    <h2>Have a role in mind?</h2>
+    <a class="link" href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">Message me on LinkedIn</a>
+    <a class="link" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf">Read the resume</a>
+    <p class="small">Hoboken, New Jersey. The fastest way to reach me is LinkedIn.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="tiles">
+  <div class="tile tile-say" data-reveal="grow">
+    <p>I design parts, simulate them, then build and test them.</p>
+    <p class="small">© 2026 Aarav Gaudani</p>
+  </div>
+  <nav class="tile tile-nav" aria-label="Site" data-reveal="grow" style="--i:1">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a href='/#method'>Method</a>
+    <a href='/#about'>About</a>
+    
+  </nav>
+  <div class="tile tile-place" data-reveal="grow" style="--i:2">
+    <p>Hoboken, New Jersey</p>
+    <p class="small">Stevens Institute of Technology</p>
+  </div>
+  <div class="tile tile-in" data-reveal="grow" style="--i:3">
+    <a href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">Message me on LinkedIn</a>
+  </div>
+  <div class="tile tile-name" data-reveal="grow">
+    <svg viewbox="0 0 1000 150" role="img" aria-label="Aarav Gaudani"><text x="0" y="122" textlength="1000" lengthadjust="spacingAndGlyphs">Aarav Gaudani</text></svg>
+  </div>
+  <a class="tile tile-go" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf" data-reveal="grow" style="--i:1">
+    <span>Read the resume</span>
+    <svg viewbox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 46 46 10M18 10h28v28"></path></svg>
+  </a>
+</footer>
+
+<script src="site.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Duck Mini v2 · Aarav Gaudani</title>
+<meta name="description" content="A 42 cm two-legged robot: sourcing, printing, walking and get-up in simulation, by Aarav Gaudani.">
+<meta name="theme-color" content="#eeecea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20fill='%23333231'/%3E%3Crect%20x='4'%20y='4'%20width='8'%20height='8'%20fill='%23eeecea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+<header class="bar-nav">
+  <a class='wordmark' href='/'>Aarav Gaudani</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" aria-label="Site">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a class="button" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf">Read the resume</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="p-top">
+  <h1 data-rise>Open Duck Mini v2</h1>
+  <p class="p-lead" data-rise style="--i:1">A 42 cm, 14-servo walking robot. Sourcing, printing and a GPU reinforcement-learning pipeline that runs 1,024 simulations in parallel.</p>
+  <div class="p-pic">
+    <figure class="frame k-analysis" id="duck-explained" style="--r:1.778">
+      <span class="pic shutter"><video controls preload="metadata" muted loop playsinline poster="https://willowy-pixie-90f0cc.netlify.app/media/duck-explained.webp" width="960" height="540"><source src="https://willowy-pixie-90f0cc.netlify.app/media/duck-explained.mp4" type="video/mp4"></source></video></span>
+      <span class="strip">Walk, fall, get-up</span>
+      <figcaption>Walk, push, fall and get-up in one simulation run, with the explanation on screen. Press play.</figcaption>
+    </figure>
+  </div>
+  <div class="p-data">
+    <ul class="numbers" data-rise style="--i:2">
+      <li><span>Two-legged robot, 14 servos</span><span class="val">42 cm</span></li>
+      <li><span>Parallel simulations on an 8 GB GPU</span><span class="val">1,024</span></li>
+      
+      <li><span>Walked after a simulated push, fall and get-up</span><span class="val">2.81 m</span></li>
+    </ul>
+    <dl class="p-facts" data-rise style="--i:3">
+      <dt>When</dt><dd>October 2026 to present</dd>
+      <dt>Tools</dt><dd>MuJoCo, JAX / MJX, reinforcement learning, Raspberry Pi Zero 2 W, Feetech servos, PLA/TPU printing</dd>
+      <dt>Credit</dt><dd>The robot design, URDF and base walking policy are apirrone’s open-source work. The simulation scripts, loads and build are mine.</dd>
+      <dt>Strip colours</dt><dd class="legend"><span><i class="chip k-geometry"></i>Geometry</span><span><i class="chip k-analysis"></i>Analysis</span><span><i class="chip k-check"></i>Check</span><span><i class="chip k-built"></i>Built</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter" id="problem">
+  <h2 data-reveal>The problem</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>Build a small walking robot from the open-source Open Duck Mini v2 design (by apirrone) and make it walk reliably, including getting back up after a fall.</p>
+    <p>Before printing anything, I wanted to know it could walk and recover in simulation.</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-analysis" id="duck-walk" style="--r:1.000">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-walk.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-walk.webp" width="1080" height="1080" alt="The robot walking on a checkered floor in a physics simulator" loading="lazy" decoding="async"></a>
+      <span class="strip">Walking in simulation</span>
+      <figcaption>My simulation run of the walking policy, side view.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="duck-foot" style="--r:1.000">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-foot.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-foot.webp" width="1080" height="1080" alt="Close view of the robot foot touching the floor" loading="lazy" decoding="async"></a>
+      <span class="strip">Foot contact, slowed</span>
+      <figcaption>Foot contact during a step, slowed down.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="duck-getup" style="--r:1.185">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-getup.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-getup.webp" width="1280" height="1080" alt="Grid of simulation frames showing the robot getting up from the floor" loading="lazy" decoding="async"></a>
+      <span class="strip">Get-up, frame by frame</span>
+      <figcaption>Frames from the get-up in simulation, in order.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="method">
+  <h2 data-reveal>What I did</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <ul>
+      <li><strong>Sourcing and printing.</strong> Sourced the parts: 14 Feetech ST3215 servos, a Raspberry Pi Zero 2 W and a BNO055 motion sensor. Set up 7 PLA/TPU print plates, checked against the official files.</li>
+      <li><strong>Simulation.</strong> Ran the walking policy in MuJoCo (a physics simulator) at 50 Hz. Added floor contact to the body so a fall lands on the floor instead of passing through it.</li>
+      <li><strong>Fall and get-up.</strong> Pushed the trunk with 15 N for 0.24 s, then found an 8-step get-up motion by search, under the same 3.23 N·m motor torque limit used for walking.</li>
+      <li><strong>Training pipeline.</strong> Built a GPU reinforcement-learning pipeline (MJX, JAX, PPO) that runs 1,024 simulations at once on an 8 GB laptop GPU.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter" id="decision">
+  <h2 data-reveal>Which load to design for</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>The first walking loads came from the training simulator, which uses a single contact-solver pass for speed. Those loads looked too high, so I re-ran them with a fully converged solver.</p>
+    <p>The converged loads were about 0.45–0.60 times the first values (foot force about 48–51 N instead of 89 N).</p>
+    <p>I chose to design the leg bracket for the converged loads and to print it at 6 walls and 100% infill instead of the stock 15% infill. One confirming stress solve is next.</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-geometry" id="duck-bracket" style="--r:1.054">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-bracket.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-bracket.webp" width="1600" height="1518" alt="Part sheet for the right roll-to-pitch leg bracket with a dimension list" loading="lazy" decoding="async"></a>
+      <span class="strip">Leg bracket, revision D9</span>
+      <figcaption>Right roll-to-pitch leg bracket, revision D9, with its measured dimensions. The inset shows where it sits in the leg.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="duck-bracket-left" style="--r:1.054">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-bracket-left.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-bracket-left.webp" width="1600" height="1518" alt="Part sheet for the left roll-to-pitch leg bracket" loading="lazy" decoding="async"></a>
+      <span class="strip">Left leg bracket</span>
+      <figcaption>The left-hand bracket.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="duck-knee" style="--r:1.113">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-knee.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-knee.webp" width="1600" height="1438" alt="Part sheet for a knee-to-ankle link" loading="lazy" decoding="async"></a>
+      <span class="strip">Knee-to-ankle link</span>
+      <figcaption>Knee-to-ankle link, left side.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="duck-foot-top" style="--r:1.113">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-foot-top.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-foot-top.webp" width="1600" height="1438" alt="Part sheet for the top part of the foot" loading="lazy" decoding="async"></a>
+      <span class="strip">Foot, top part</span>
+      <figcaption>Top part of the foot.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="duck-roll-mount" style="--r:1.144">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-roll-mount.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-roll-mount.webp" width="1600" height="1398" alt="Part sheet for the top of the roll motor mount" loading="lazy" decoding="async"></a>
+      <span class="strip">Roll motor mount</span>
+      <figcaption>Top of the roll motor mount.</figcaption>
+    </figure>
+    <figure class="frame k-geometry" id="duck-spacer" style="--r:1.114">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/duck-spacer.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/duck-spacer.webp" width="1600" height="1436" alt="Part sheet for a leg spacer" loading="lazy" decoding="async"></a>
+      <span class="strip">Leg spacer</span>
+      <figcaption>Leg spacer.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="result">
+  <h2 data-reveal>Result</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>After a push and fall it got up and walked another 2.81 m with no manual resets.</p>
+    
+  </div>
+</section>
+
+<section class="limits" data-reveal>
+  <h2>Limits</h2>
+  <div>
+    <p>The get-up works for this one fall (15 N push). It is not a general recovery controller.</p>
+    <p>Body contacts are simplified shapes. The physical robot is still being built.</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a class='link' href='/projects/ahmed-body-cfd.html'>Back: Ahmed body airflow study</a>
+  <a class='link' href='/projects/laser-turret.html'>Next: Vision-guided laser turret</a>
+</nav>
+
+</main>
+
+<footer class="tiles">
+  <div class="tile tile-say" data-reveal="grow">
+    <p>I design parts, simulate them, then build and test them.</p>
+    <p class="small">© 2026 Aarav Gaudani</p>
+  </div>
+  <nav class="tile tile-nav" aria-label="Site" data-reveal="grow" style="--i:1">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a href='/#method'>Method</a>
+    <a href='/#about'>About</a>
+    
+  </nav>
+  <div class="tile tile-place" data-reveal="grow" style="--i:2">
+    <p>Hoboken, New Jersey</p>
+    <p class="small">Stevens Institute of Technology</p>
+  </div>
+  <div class="tile tile-in" data-reveal="grow" style="--i:3">
+    <a href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">Message me on LinkedIn</a>
+  </div>
+  <div class="tile tile-name" data-reveal="grow">
+    <svg viewbox="0 0 1000 150" role="img" aria-label="Aarav Gaudani"><text x="0" y="122" textlength="1000" lengthadjust="spacingAndGlyphs">Aarav Gaudani</text></svg>
+  </div>
+  <a class="tile tile-go" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf" data-reveal="grow" style="--i:1">
+    <span>Read the resume</span>
+    <svg viewbox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 46 46 10M18 10h28v28"></path></svg>
+  </a>
+</footer>
+
+<script src="../site.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

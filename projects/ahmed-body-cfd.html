@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed body airflow study · Aarav Gaudani</title>
+<meta name="description" content="Drag of the Ahmed body at 25 and 35 degree slants, simulated in OpenFOAM and compared with wind-tunnel data, by Aarav Gaudani.">
+<meta name="theme-color" content="#eeecea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20fill='%23333231'/%3E%3Crect%20x='4'%20y='4'%20width='8'%20height='8'%20fill='%23eeecea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+<header class="bar-nav">
+  <a class='wordmark' href='/'>Aarav Gaudani</a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav id="main-nav" aria-label="Site">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a class="button" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf">Read the resume</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="p-top">
+  <h1 data-rise>Ahmed body airflow study</h1>
+  <p class="p-lead" data-rise style="--i:1">Drag of a standard simplified car shape at 40 m/s, simulated and compared with published wind-tunnel data.</p>
+  <div class="p-pic">
+    <figure class="frame k-analysis" id="ahmed-wake35" style="--r:2.484">
+      <a class="pic shutter" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-wake35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-wake35.webp" width="1600" height="644" alt="Streamlines around the 35 degree body coloured by speed" fetchpriority="high" decoding="async"></a>
+      <span class="strip">Wake, 35° slant</span>
+      <figcaption>Streamlines in the centre plane at 35°, coloured by speed.</figcaption>
+    </figure>
+  </div>
+  <div class="p-data">
+    <ul class="numbers" data-rise style="--i:2">
+      <li><span>Drag coefficient, 25° slant</span><span class="val">0.3009</span></li>
+      <li><span>Drag coefficient, 35° slant</span><span class="val">0.29099 ± 0.00150</span></li>
+      <li><span>Flow speed</span><span class="val">40 m/s</span></li>
+    </ul>
+    <dl class="p-facts" data-rise style="--i:3">
+      
+      <dt>Where</dt><dd>Stevens Institute of Technology</dd>
+      <dt>Tools</dt><dd>OpenFOAM, k-omega SST turbulence model, computational fluid dynamics (computer airflow simulation)</dd>
+      <dt>Strip colours</dt><dd class="legend"><span><i class="chip k-geometry"></i>Geometry</span><span><i class="chip k-analysis"></i>Analysis</span><span><i class="chip k-check"></i>Check</span><span><i class="chip k-built"></i>Built</span></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="chapter" id="problem">
+  <h2 data-reveal>The problem</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>The Ahmed body is a standard simplified car shape. Its drag changes sharply with the angle of the rear slant, which makes it a hard test for airflow simulation.</p>
+    <p>The goal was to predict its drag and check the result against published wind-tunnel data (Meile et al., 2011).</p>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-analysis" id="ahmed-mesh25" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-mesh25.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-mesh25.webp" width="1600" height="644" alt="Side view of the mesh around the Ahmed body with a 25 degree slant" loading="lazy" decoding="async"></a>
+      <span class="strip">Mesh near the body, 25°</span>
+      <figcaption>The mesh around the 25° body: 2,225,203 cells, finer near the surface and behind the slant.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="ahmed-layer25" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-layer25.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-layer25.webp" width="1600" height="644" alt="Close-up of thin mesh layers along the rear slant" loading="lazy" decoding="async"></a>
+      <span class="strip">Layer cells, 25° slant</span>
+      <figcaption>Thin layer cells along the 25° rear slant.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="ahmed-mesh35" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-mesh35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-mesh35.webp" width="1600" height="644" alt="Side view of the mesh around the Ahmed body with a 35 degree slant" loading="lazy" decoding="async"></a>
+      <span class="strip">Mesh near the body, 35°</span>
+      <figcaption>The mesh around the 35° body: 2,221,253 cells.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="ahmed-layer35" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-layer35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-layer35.webp" width="1600" height="644" alt="Close-up of thin mesh layers along the steeper rear slant" loading="lazy" decoding="async"></a>
+      <span class="strip">Layer cells, 35° slant</span>
+      <figcaption>Thin layer cells along the 35° rear slant.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="method">
+  <h2 data-reveal>What I did</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <ul>
+      <li>Simulated the flow in OpenFOAM with the k-omega SST turbulence model at 40 m/s, for the 25° and 35° slant angles, on meshes of 2,225,203 and 2,221,253 cells.</li>
+      <li>Repaired the layer cells on the rear slant, kept the physical inputs fixed, and checked the raw force histories.</li>
+      <li>Reported drag as an average over a converged window of iterations, with its uncertainty, instead of a single last value.</li>
+      <li>Integrated pressure and viscous forces independently, at a saved point of the run, to check the reported forces. The result agrees with them within 0.1%.</li>
+    </ul>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-analysis" id="ahmed-pressure25" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-pressure25.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-pressure25.webp" width="1600" height="644" alt="The body coloured by pressure coefficient" loading="lazy" decoding="async"></a>
+      <span class="strip">Surface pressure, 25°</span>
+      <figcaption>Pressure coefficient on the body surface at 25°.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="ahmed-wake25" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-wake25.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-wake25.webp" width="1600" height="644" alt="Streamlines around the body coloured by speed, with a recirculating wake behind it" loading="lazy" decoding="async"></a>
+      <span class="strip">Wake, 25° slant</span>
+      <figcaption>Streamlines in the centre plane at 25°, coloured by speed. The flow turns back on itself behind the body.</figcaption>
+    </figure>
+    <figure class="frame k-analysis" id="ahmed-pressure35" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-pressure35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-pressure35.webp" width="1600" height="644" alt="The 35 degree body coloured by pressure coefficient" loading="lazy" decoding="async"></a>
+      <span class="strip">Surface pressure, 35°</span>
+      <figcaption>Pressure coefficient on the body surface at 35°.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chapter" id="result">
+  <h2 data-reveal>Result</h2>
+  <div class="chapter-text" data-reveal style="--i:1">
+    <p>Drag coefficient 0.3009 at 25° and 0.29099 ± 0.00150 at 35°, compared against Meile et al. (2011).</p>
+    <p>Against Meile’s measurements at 40 m/s the differences are +0.65% and +4.30%. Against Ahmed’s 1984 nominal values, taken at 60 m/s, they are +5.60% and +11.92%.</p>
+  </div>
+  <div class="chapter-wide" data-reveal style="--i:2">
+    <table class="comparison">
+      <caption>Computed drag coefficient next to the two published data sets.</caption>
+      <thead><tr><th>Rear slant</th><th>Cells</th><th>This study</th><th>Meile 2011, 40 m/s</th><th>Difference</th><th>Ahmed 1984, 60 m/s</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>25°</td><td>2,225,203</td><td>0.30095 ± 0.00532</td><td>0.299</td><td>+0.65%</td><td>0.285</td><td>+5.60%</td></tr>
+        <tr><td>35°</td><td>2,221,253</td><td>0.29099 ± 0.00150</td><td>0.279</td><td>+4.30%</td><td>0.260</td><td>+11.92%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sheet" data-reveal style="--i:2">
+    <figure class="frame k-check" id="ahmed-drag" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag.webp" width="1600" height="644" alt="Chart of drag coefficient at 25 and 35 degrees: this study next to two published data sets" loading="lazy" decoding="async"></a>
+      <span class="strip">Drag against wind-tunnel data</span>
+      <figcaption>This study (blue, with its iteration spread) next to Meile 2011 (black squares) and Ahmed 1984 (grey triangles).</figcaption>
+    </figure>
+    <figure class="frame k-check" id="ahmed-drag-history25" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag-history25.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag-history25.webp" width="1600" height="644" alt="Line chart of drag coefficient against iteration at 25 degrees" loading="lazy" decoding="async"></a>
+      <span class="strip">Drag history, 25°</span>
+      <figcaption>Drag coefficient against iteration at 25°. The shaded window at the right is the 200 samples that are averaged.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="ahmed-drag-history35" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag-history35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-drag-history35.webp" width="1600" height="644" alt="Line chart of drag coefficient against iteration at 35 degrees" loading="lazy" decoding="async"></a>
+      <span class="strip">Drag history, 35°</span>
+      <figcaption>Drag coefficient against iteration at 35°. It settles before the averaged window at the right.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="ahmed-residuals35" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-residuals35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-residuals35.webp" width="1600" height="644" alt="Line chart of solver residuals against iteration" loading="lazy" decoding="async"></a>
+      <span class="strip">Residuals, 35°</span>
+      <figcaption>Residuals at 35°. They level off around 1e-3, so steady forces do not prove full convergence.</figcaption>
+    </figure>
+    <figure class="frame k-check" id="ahmed-lift-history35" style="--r:2.484">
+      <a class="pic" href="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-lift-history35.webp"><img src="https://willowy-pixie-90f0cc.netlify.app/img/ahmed-lift-history35.webp" width="1600" height="644" alt="Line chart of lift coefficient against iteration at 35 degrees" loading="lazy" decoding="async"></a>
+      <span class="strip">Lift history, 35°</span>
+      <figcaption>Lift coefficient against iteration at 35°. Lift did not pass the stability limit, so it is reported as unqualified.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="limits" data-reveal>
+  <h2>Limits</h2>
+  <div>
+    <p>One mesh per angle, so the effect of mesh size is not known and mesh independence is not shown.</p>
+    <p>Lift was also computed, but it swings too much between iterations to report as a single qualified number, so I left it out. In my records it is marked unqualified.</p>
+    <p>Residuals stay around 1e-3, and the wall-layer coverage on the rear slant is incomplete. Steady forces do not prove full convergence.</p>
+  </div>
+</section>
+
+<nav class="next" aria-label="More projects">
+  <a class='link' href='/projects/automotive-cae.html'>Back: Automotive design and analysis</a>
+  <a class='link' href='/projects/open-duck-mini.html'>Next: Open Duck Mini v2</a>
+</nav>
+
+</main>
+
+<footer class="tiles">
+  <div class="tile tile-say" data-reveal="grow">
+    <p>I design parts, simulate them, then build and test them.</p>
+    <p class="small">© 2026 Aarav Gaudani</p>
+  </div>
+  <nav class="tile tile-nav" aria-label="Site" data-reveal="grow" style="--i:1">
+    <a href='/#projects'>Projects</a>
+    <a href='/#experience'>Experience</a>
+    <a href='/#method'>Method</a>
+    <a href='/#about'>About</a>
+    
+  </nav>
+  <div class="tile tile-place" data-reveal="grow" style="--i:2">
+    <p>Hoboken, New Jersey</p>
+    <p class="small">Stevens Institute of Technology</p>
+  </div>
+  <div class="tile tile-in" data-reveal="grow" style="--i:3">
+    <a href="https://www.linkedin.com/in/aarav-gaudani-9ab897320/" rel="noopener">Message me on LinkedIn</a>
+  </div>
+  <div class="tile tile-name" data-reveal="grow">
+    <svg viewbox="0 0 1000 150" role="img" aria-label="Aarav Gaudani"><text x="0" y="122" textlength="1000" lengthadjust="spacingAndGlyphs">Aarav Gaudani</text></svg>
+  </div>
+  <a class="tile tile-go" href="https://willowy-pixie-90f0cc.netlify.app/aarav_gaudani_resume.pdf" data-reveal="grow" style="--i:1">
+    <span>Read the resume</span>
+    <svg viewbox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 46 46 10M18 10h28v28"></path></svg>
+  </a>
+</footer>
+
+<script src="../site.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
